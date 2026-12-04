@@ -1,0 +1,10 @@
+#never commit these
+*.log
+*.bin
+*.zip
+*.pem
+.env
+lab.env
+plain.txt
+credentials
+.aws/
