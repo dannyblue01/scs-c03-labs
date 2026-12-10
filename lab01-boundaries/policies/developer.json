@@ -5,10 +5,10 @@
       "Sid": "CreateOnlyWithBoundary",
       "Effect": "Allow",
       "Action": ["iam:CreateRole", "iam:AttachRolePolicy", "iam:PutRolePolicy"],
-      "Resource": "arn:aws:iam::252457242833:role/lab-app-*",
+      "Resource": "arn:aws:iam::${WORK_ID}:role/lab-app-*",
       "Condition": {
         "StringEquals": {
-          "iam:PermissionsBoundary": "arn:aws:iam::252457242833:policy/lab-boundary"
+          "iam:PermissionsBoundary": "arn:aws:iam::${WORK_ID}:policy/lab-boundary"
         }
       }
     },
