@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EnableIamPolicies",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::961494160512:root" },
+      "Action": "kms:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowWorkloadUse",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::252457242833:root" },
+      "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey*", "kms:DescribeKey"],
+      "Resource": "*"
+    }
+  ]
+}
