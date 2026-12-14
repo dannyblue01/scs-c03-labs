@@ -1,0 +1,18 @@
+[
+  {
+    "ConfigRuleName": "lab-restricted-ssh",
+    "TargetType": "SSM_DOCUMENT",
+    "TargetId": "AWS-DisablePublicAccessForSecurityGroup",
+    "Automatic": true,
+    "MaximumAutomaticAttempts": 3,
+    "RetryAttemptSeconds": 60,
+    "Parameters": {
+      "AutomationAssumeRole": {
+        "StaticValue": { "Values": ["arn:aws:iam::<WORK_ID>:role/lab-remediate"] }
+      },
+      "GroupId": {
+        "ResourceValue": { "Value": "RESOURCE_ID" }
+      }
+    }
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "allSupported": false,
+  "includeGlobalResourceTypes": false,
+  "resourceTypes": ["AWS::EC2::SecurityGroup", "AWS::S3::Bucket"],
+  "recordingStrategy": { "useOnly": "INCLUSION_BY_RESOURCE_TYPES" }
+}

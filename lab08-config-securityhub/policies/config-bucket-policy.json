@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ConfigCheck",
+      "Effect": "Allow",
+      "Principal": { "Service": "config.amazonaws.com" },
+      "Action": ["s3:GetBucketAcl", "s3:ListBucket"],
+      "Resource": "arn:aws:s3:::lab-config-<WORK_ID>",
+      "Condition": { "StringEquals": { "AWS:SourceAccount": "<WORK_ID>" } }
+    },
+    {
+      "Sid": "ConfigDeliver",
+      "Effect": "Allow",
+      "Principal": { "Service": "config.amazonaws.com" },
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::lab-config-<WORK_ID>/AWSLogs/<WORK_ID>/Config/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:x-amz-acl": "bucket-owner-full-control",
+          "AWS:SourceAccount": "<WORK_ID>"
+        }
+      }
+    }
+  ]
+}
